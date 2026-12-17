@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Курсы и цены · Open Talk</title>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <script defer src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script defer src="js/site.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg container py-3" aria-label="Основное меню">
+        <a href="index.html" class="navbar-brand fw-bold">
+          <span class="logo">ot</span> Open Talk</a>
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Главная</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="catalog.html">Курсы и цены</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teachers.html">Преподаватели</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="order.html">Контакты и запись</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="container py-4">
+      <h1>Курсы и цены</h1>
+      <p class="lead">Выберите программу под свою цель и расписание.</p>
+      <div class="alert alert-info">Первый урок бесплатный. Познакомимся и определим ваш уровень.</div>
+      <label class="form-label fw-bold" for="filter">Формат занятий</label>
+      <select class="form-select mb-4 w-auto" id="filter">
+        <option>Все форматы</option>
+        <option>Мини-группа</option>
+        <option>Индивидуально</option>
+        <option>Онлайн</option>
+      </select>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4" data-format="Мини-группа">
+          <article class="card h-100">
+            <div class="poster tone0" lang="en">Speak up!</div>
+            <div class="card-body d-flex flex-column">
+              <div>
+                <span class="badge">A2–B2</span>
+                <small>Мини-группа</small>
+              </div>
+              <h3 class="h4 mt-3">Разговорный английский</h3>
+              <p>От знакомства до спора о любимом фильме. Учимся поддерживать разговор и задавать вопросы.</p>
+              <div class="mt-auto">
+                <strong>6 400 ₽/мес.</strong>
+                <div class="mt-3">
+                  <a class="btn btn-outline-dark" href="product.html?course=talk">О курсе</a>
+                  <button type="button" class="btn btn-dark" data-course="talk" data-bs-toggle="modal" data-bs-target="#trial">Записаться</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-format="Индивидуально">
+          <article class="card h-100">
+            <div class="poster tone1" lang="en">You got this.</div>
+            <div class="card-body d-flex flex-column">
+              <div>
+                <span class="badge">B1–B2</span>
+                <small>Индивидуально</small>
+              </div>
+              <h3 class="h4 mt-3">Английский для ЕГЭ</h3>
+              <p>Разбираем формат экзамена, пишем развёрнутые ответы и тренируем устную часть по таймеру.</p>
+              <div class="mt-auto">
+                <strong>12 800 ₽/мес.</strong>
+                <div class="mt-3">
+                  <a class="btn btn-outline-dark" href="product.html?course=exam">О курсе</a>
+                  <button type="button" class="btn btn-dark" data-course="exam" data-bs-toggle="modal" data-bs-target="#trial">Записаться</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-format="Мини-группа">
+          <article class="card h-100">
+            <div class="poster tone2" lang="en">Let’s play!</div>
+            <div class="card-body d-flex flex-column">
+              <div>
+                <span class="badge">A1–A2</span>
+                <small>Мини-группа</small>
+              </div>
+              <h3 class="h4 mt-3">Английский для детей</h3>
+              <p>Через игры, песни и короткие истории осваиваем первые фразы и учимся читать.</p>
+              <div class="mt-auto">
+                <strong>5 600 ₽/мес.</strong>
+                <div class="mt-3">
+                  <a class="btn btn-outline-dark" href="product.html?course=kids">О курсе</a>
+                  <button type="button" class="btn btn-dark" data-course="kids" data-bs-toggle="modal" data-bs-target="#trial">Записаться</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-format="Индивидуально">
+          <article class="card h-100">
+            <div class="poster tone0" lang="en">On the job.</div>
+            <div class="card-body d-flex flex-column">
+              <div>
+                <span class="badge">B1–C1</span>
+                <small>Индивидуально</small>
+              </div>
+              <h3 class="h4 mt-3">Английский для работы</h3>
+              <p>Проводим рабочие встречи, пишем письма и готовим короткие презентации на английском.</p>
+              <div class="mt-auto">
+                <strong>14 400 ₽/мес.</strong>
+                <div class="mt-3">
+                  <a class="btn btn-outline-dark" href="product.html?course=work">О курсе</a>
+                  <button type="button" class="btn btn-dark" data-course="work" data-bs-toggle="modal" data-bs-target="#trial">Записаться</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-format="Онлайн">
+          <article class="card h-100">
+            <div class="poster tone1" lang="en">Bon voyage!</div>
+            <div class="card-body d-flex flex-column">
+              <div>
+                <span class="badge">A1–B1</span>
+                <small>Онлайн</small>
+              </div>
+              <h3 class="h4 mt-3">Английский для поездок</h3>
+              <p>Репетируем реальные диалоги для аэропорта, отеля, кафе и прогулок по городу.</p>
+              <div class="mt-auto">
+                <strong>4 800 ₽/мес.</strong>
+                <div class="mt-3">
+                  <a class="btn btn-outline-dark" href="product.html?course=travel">О курсе</a>
+                  <button type="button" class="btn btn-dark" data-course="travel" data-bs-toggle="modal" data-bs-target="#trial">Записаться</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-format="Онлайн">
+          <article class="card h-100">
+            <div class="poster tone2" lang="en">Hello there.</div>
+            <div class="card-body d-flex flex-column">
+              <div>
+                <span class="badge">A0–A1</span>
+                <small>Онлайн</small>
+              </div>
+              <h3 class="h4 mt-3">Английский с нуля</h3>
+              <p>Ставим произношение, собираем первые предложения и знакомимся с базовой грамматикой.</p>
+              <div class="mt-auto">
+                <strong>6 000 ₽/мес.</strong>
+                <div class="mt-3">
+                  <a class="btn btn-outline-dark" href="product.html?course=start">О курсе</a>
+                  <button type="button" class="btn btn-dark" data-course="start" data-bs-toggle="modal" data-bs-target="#trial">Записаться</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="modal fade" id="trial" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 class="modal-title h4" id="modal-title">Пробный урок</h2>
+              <button class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+              <strong id="modal-course"></strong>
+              <p class="mt-2 mb-0">За 30 минут познакомимся, обсудим вашу цель и подберём программу. Стоимость — 0 ₽.</p>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-outline-dark" data-bs-dismiss="modal">Закрыть</button>
+              <a id="modal-order" href="order.html" class="btn btn-dark">Перейти к записи</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="container py-4 d-flex flex-wrap justify-content-between gap-2">
+        <strong>Open Talk</strong>
+        <span>Учебный проект · Ким Павел · ЭФБО-09-25</span>
+      </div>
+    </footer>
+  </body>
+</html>

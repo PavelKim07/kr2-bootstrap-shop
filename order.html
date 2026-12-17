@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Контакты и запись · Open Talk</title>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <script defer src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script defer src="js/site.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg container py-3" aria-label="Основное меню">
+        <a href="index.html" class="navbar-brand fw-bold">
+          <span class="logo">ot</span> Open Talk</a>
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Главная</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="catalog.html">Курсы и цены</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teachers.html">Преподаватели</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="order.html">Контакты и запись</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="container py-4">
+      <h1>Контакты и запись</h1>
+      <p class="lead">Познакомьтесь со школой на бесплатном пробном уроке.</p>
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <form id="request" class="card card-body">
+            <h2 class="h4">Запись на бесплатный урок</h2>
+            <p>Заполните обязательные поля, отмеченные звёздочкой.</p>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="name" class="form-label">Имя *</label>
+                <input id="name" name="name" class="form-control" autocomplete="given-name" required maxlength="70">
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">Электронная почта *</label>
+                <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
+              </div>
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Телефон *</label>
+                <div class="input-group">
+                  <span class="input-group-text">+7</span>
+                  <input type="tel" class="form-control" id="phone" name="phone" autocomplete="tel-national" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="9991234567" aria-describedby="hint" required>
+                </div>
+                <div id="hint" class="form-text">10 цифр после +7.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="course" class="form-label">Курс *</label>
+                <select id="course" name="course" class="form-select" required>
+                  <option value="">Выберите курс</option>
+                  <option value="talk">Разговорный английский</option>
+                  <option value="exam">Английский для ЕГЭ</option>
+                  <option value="kids">Английский для детей</option>
+                  <option value="work">Английский для работы</option>
+                  <option value="travel">Английский для поездок</option>
+                  <option value="start">Английский с нуля</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="teacher" class="form-label">Преподаватель</label>
+                <select id="teacher" name="teacher" class="form-select">
+                  <option value="">Подобрать на встрече</option>
+                  <option value="anna">Анна Левина</option>
+                  <option value="elena">Елена Миронова</option>
+                  <option value="mark">Марк Волков</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="comment" class="form-label">Комментарий</label>
+                <textarea class="form-control" name="comment" id="comment" rows="2"></textarea>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" id="consent" name="consent" type="checkbox" required>
+                  <label class="form-check-label" for="consent">Согласен на обработку данных *</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-dark">Оформить учебную заявку</button>
+              </div>
+            </div>
+          </form>
+          <div class="alert alert-success mt-3" id="result" tabindex="-1" hidden></div>
+        </div>
+        <div class="col-12 col-lg-4">
+          <aside class="contact">
+            <h2 class="h4">Контакты школы</h2>
+            <p>Москва, ул. Покровка, 10<br>Пн–Пт, 10:00–20:00</p>
+            <p>+7 (000) 000-00-00<br>school@opentalk.example</p>
+            <p class="small">Учебные контактные данные. Форма работает в демонстрационном режиме.</p>
+            <button id="map-button" class="btn btn-outline-dark">Показать карту</button>
+            <div id="map" class="mt-2"></div>
+            <p class="small mt-3 mb-1">Открыть мессенджер</p>
+            <a href="https://web.telegram.org/" aria-label="Открыть Telegram">➤ Telegram</a> · <a href="https://web.whatsapp.com/" aria-label="Открыть WhatsApp">☏ WhatsApp</a>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="container py-4 d-flex flex-wrap justify-content-between gap-2">
+        <strong>Open Talk</strong>
+        <span>Учебный проект · Ким Павел · ЭФБО-09-25</span>
+      </div>
+    </footer>
+  </body>
+</html>

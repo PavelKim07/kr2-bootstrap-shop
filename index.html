@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="css/custom.css">
     <script defer src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    
+    <script defer src="js/site.js"></script>
   </head>
   <body>
     <header>
@@ -19,29 +19,37 @@
         </button>
         <div class="collapse navbar-collapse" id="menu">
           <ul class="navbar-nav ms-auto gap-lg-3">
-            
-            
-            
-            
-          <li><a class="nav-link" href="#section0">Главная</a></li><li><a class="nav-link" href="#section1">Как мы учимся</a></li><li><a class="nav-link" href="#section2">Курсы</a></li><li><a class="nav-link" href="#section3">Отзывы</a></li></ul>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Главная</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="catalog.html">Курсы и цены</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teachers.html">Преподаватели</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="order.html">Контакты и запись</a>
+            </li>
+          </ul>
         </div>
       </nav>
     </header>
     <main id="main" class="container py-4">
-      <section class="hero row g-0 align-items-stretch" id="section0">
+      <section class="hero row g-0 align-items-stretch">
         <div class="col-12 col-lg-6">
           <div class="hero-copy">
             <p class="overline">Школа английского языка</p>
             <h1>Английский для <em>живого</em> общения.</h1>
             <p class="lead">Для поездок, работы и разговоров, которые хочется продолжить.</p>
-            <a class="btn btn-dark btn-lg" href="#section2">Посмотреть курсы</a>
+            <a class="btn btn-dark btn-lg" href="order.html">Записаться на пробный урок</a>
           </div>
         </div>
         <div class="col-12 col-lg-6">
           <img class="hero-photo" src="images/school.jpg" alt="Студенты вместе обсуждают задание за столом">
         </div>
       </section>
-      <section class="my-5" id="section1">
+      <section class="my-5">
         <h2>Как мы учимся</h2>
         <div class="row g-3">
           <div class="col-12 col-md-4">
@@ -64,10 +72,10 @@
           </div>
         </div>
       </section>
-      <section id="section2">
+      <section>
         <div class="section-title">
           <h2>Популярные курсы</h2>
-          
+          <a href="catalog.html">Все курсы →</a>
         </div>
         <div class="row g-4">
           <div class="col-12 col-md-6 col-lg-4" data-format="Мини-группа">
@@ -83,8 +91,8 @@
                 <div class="mt-auto">
                   <strong>6 400 ₽/мес.</strong>
                   <div class="mt-3">
-                    
-                    
+                    <a class="btn btn-outline-dark" href="product.html?course=talk">О курсе</a>
+                    <button type="button" class="btn btn-dark" data-course="talk" data-bs-toggle="modal" data-bs-target="#trial">Записаться</button>
                   </div>
                 </div>
               </div>
@@ -103,8 +111,8 @@
                 <div class="mt-auto">
                   <strong>12 800 ₽/мес.</strong>
                   <div class="mt-3">
-                    
-                    
+                    <a class="btn btn-outline-dark" href="product.html?course=exam">О курсе</a>
+                    <button type="button" class="btn btn-dark" data-course="exam" data-bs-toggle="modal" data-bs-target="#trial">Записаться</button>
                   </div>
                 </div>
               </div>
@@ -123,8 +131,8 @@
                 <div class="mt-auto">
                   <strong>5 600 ₽/мес.</strong>
                   <div class="mt-3">
-                    
-                    
+                    <a class="btn btn-outline-dark" href="product.html?course=kids">О курсе</a>
+                    <button type="button" class="btn btn-dark" data-course="kids" data-bs-toggle="modal" data-bs-target="#trial">Записаться</button>
                   </div>
                 </div>
               </div>
@@ -132,7 +140,7 @@
           </div>
         </div>
       </section>
-      <section class="my-5" id="section3">
+      <section class="my-5">
         <h2>Отзывы учеников</h2>
         <div class="row g-3">
           <div class="col-md-6">
@@ -145,7 +153,24 @@
           </div>
         </div>
       </section>
-      
+      <div class="modal fade" id="trial" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 class="modal-title h4" id="modal-title">Пробный урок</h2>
+              <button class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+              <strong id="modal-course"></strong>
+              <p class="mt-2 mb-0">За 30 минут познакомимся, обсудим вашу цель и подберём программу. Стоимость — 0 ₽.</p>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-outline-dark" data-bs-dismiss="modal">Закрыть</button>
+              <a id="modal-order" href="order.html" class="btn btn-dark">Перейти к записи</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </main>
     <footer>
       <div class="container py-4 d-flex flex-wrap justify-content-between gap-2">

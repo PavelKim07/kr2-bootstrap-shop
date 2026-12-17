@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Преподаватели · Open Talk</title>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <script defer src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script defer src="js/site.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg container py-3" aria-label="Основное меню">
+        <a href="index.html" class="navbar-brand fw-bold">
+          <span class="logo">ot</span> Open Talk</a>
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Главная</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="catalog.html">Курсы и цены</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="teachers.html">Преподаватели</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="order.html">Контакты и запись</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="container py-4">
+      <h1>Преподаватели</h1>
+      <p class="lead">Выберите преподавателя для знакомства на пробном уроке.</p>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100">
+            <img class="portrait" src="images/anna.jpg" alt="Портрет преподавателя — Анна Левина">
+            <div class="card-body">
+              <h2 class="h4">Анна Левина</h2>
+              <p class="fw-semibold">Разговорный и деловой английский</p>
+              <p>Лингвистическое образование, CELTA. Преподаёт 7 лет.</p>
+              <a class="btn btn-outline-dark" href="order.html?teacher=anna">Выбрать преподавателя</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100">
+            <img class="portrait" src="images/elena.jpg" alt="Портрет преподавателя — Елена Миронова">
+            <div class="card-body">
+              <h2 class="h4">Елена Миронова</h2>
+              <p class="fw-semibold">ЕГЭ и английский с нуля</p>
+              <p>Педагогическое образование, TKT. Преподаёт 6 лет.</p>
+              <a class="btn btn-outline-dark" href="order.html?teacher=elena">Выбрать преподавателя</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100">
+            <img class="portrait" src="images/mark.jpg" alt="Портрет преподавателя — Марк Волков">
+            <div class="card-body">
+              <h2 class="h4">Марк Волков</h2>
+              <p class="fw-semibold">Детские группы и путешествия</p>
+              <p>Преподаватель иностранных языков, TESOL. Преподаёт 5 лет.</p>
+              <a class="btn btn-outline-dark" href="order.html?teacher=mark">Выбрать преподавателя</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="container py-4 d-flex flex-wrap justify-content-between gap-2">
+        <strong>Open Talk</strong>
+        <span>Учебный проект · Ким Павел · ЭФБО-09-25</span>
+      </div>
+    </footer>
+  </body>
+</html>
