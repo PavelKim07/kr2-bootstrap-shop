@@ -40,3 +40,35 @@ cite { display: block; font: .9rem system-ui; margin-top: 1rem; }
 @media (max-width: 991px) {
   .hero-photo { height: clamp(12rem, 40vw, 20rem); }
 }
+
+/* Палитра Bootstrap и собственных блоков переключается вместе. */
+[data-bs-theme="dark"] {
+  --ink: #e3f2eb;
+  --paper: #132022;
+  --line: #405255;
+  --blue: #263d52;
+}
+[data-bs-theme="dark"] .hero { background: #254036; }
+[data-bs-theme="dark"] .tone1 { background: #523b28; }
+[data-bs-theme="dark"] .tone2 { background: #403650; }
+[data-bs-theme="dark"] blockquote { background: #2a3535; }
+[data-bs-theme="dark"] a:not(.btn,.nav-link) { color: #b6dfcf; }
+[data-bs-theme="dark"] .logo { background: #b6dfcf; color: #142820; }
+[data-bs-theme="dark"] .btn-dark { --bs-btn-color: #132022; --bs-btn-bg: #c6e5d7; }
+[data-bs-theme="dark"] .btn-outline-dark { --bs-btn-color: #d3ebe1; --bs-btn-border-color: #97b5a6; }
+.read-progress {
+  position: fixed; inset: 0 0 auto; height: 4px; background: #389372;
+  transform-origin: left; transform: scaleX(0); z-index: 1060; pointer-events: none;
+}
+.school-dialog { width: min(32rem, calc(100% - 2rem)); max-height: 80vh; padding: 1.5rem;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
+.school-dialog::backdrop { background: rgb(10 25 25 / .58); }
+.school-tools { display: flex; gap: .5rem; flex-wrap: wrap; }
+.school-dialog a { display: block; padding-block: .45rem; }
+.help-launch { position: fixed; bottom: 1rem; right: 1rem; z-index: 1020; box-shadow: 0 4px 16px #0002; }
+footer { padding-bottom: 3rem; }
+@media (prefers-reduced-motion: no-preference) {
+  body, .card, .hero, .contact, blockquote, .poster, .navbar, .school-dialog {
+    transition: background-color .32s ease, color .32s ease, border-color .32s ease;
+  }
+}
