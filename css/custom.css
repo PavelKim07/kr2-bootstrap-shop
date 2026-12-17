@@ -1,0 +1,42 @@
+:root {
+  --ink: #172f30;
+  --paper: #faf8f2;
+  --line: #d7dad0;
+  --blue: #dbe8f9;
+}
+body { background: var(--paper); color: var(--ink); }
+main { min-height: 76vh; }
+header, footer { border-block: 1px solid var(--line); }
+.navbar-brand, h1, h2, h3 { letter-spacing: -.045em; color: var(--ink); }
+.logo { display: inline-grid; place-items: center; border-radius: 50% 50% 50% 10%; background: var(--ink); color: #fff; width: 2rem; height: 2rem; font: bold italic 1.15rem Georgia, serif; }
+.nav-link.active { text-decoration: underline; text-underline-offset: .4em; }
+h1 { font-weight: 720; font-size: clamp(2.4rem, 5vw, 4.8rem); line-height: 1.04; }
+h2 { font-weight: 700; margin-bottom: 1rem; }
+h3 { font-weight: 650; }
+a { color: #264e50; }
+a:focus-visible, button:focus-visible { outline: 3px solid #095ac3; outline-offset: 3px; }
+.hero { background: #dcebe0; border-radius: 1.5rem; overflow: hidden; }
+.hero-copy { padding: clamp(1.7rem, 4.5vw, 4.2rem); }
+.hero-copy em { font-family: Georgia, serif; font-weight: normal; }
+.hero-copy .lead { max-width: 24rem; margin-block: 1.2rem 1.6rem; }
+.overline { font-size: .79rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+.hero-photo { height: 100%; width: 100%; object-fit: cover; }
+.feature, .contact, blockquote { border-radius: 1rem; padding: 1.5rem; }
+.feature { border-top: 3px solid #8da78f; border-radius: 0; padding-inline: 0; }
+.section-title { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
+.card { overflow: hidden; border-color: var(--line); border-radius: 1rem; }
+.card-body { padding: 1.5rem; }
+.poster { min-height: 7rem; display: flex; align-items: center; padding: 1.3rem; font: italic clamp(2rem,4vw,3rem)/1 Georgia,serif; }
+.tone0, .contact { background: var(--blue); }
+.tone1 { background: #f7deb9; }
+.tone2 { background: #e4dff4; }
+.badge { background: #e3eee6; color: #203d32; }
+.btn-dark { --bs-btn-bg: var(--ink); --bs-btn-border-color: var(--ink); }
+.btn { border-radius: .65rem; }
+blockquote { background: #eeeae0; font: 1.18rem/1.5 Georgia, serif; margin: 0; height: 100%; }
+cite { display: block; font: .9rem system-ui; margin-top: 1rem; }
+.portrait { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center 35%; }
+#map iframe { border: 0; width: 100%; height: 200px; border-radius: .75rem; }
+@media (max-width: 991px) {
+  .hero-photo { height: clamp(12rem, 40vw, 20rem); }
+}
