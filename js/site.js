@@ -56,7 +56,7 @@ document.querySelector("#map-button")?.addEventListener("click", event => {
 // Общие элементы интерфейса для всех страниц.
 const menu = document.querySelector("#menu");
 menu.insertAdjacentHTML("beforeend", `
-  <div class="school-tools ms-lg-3 mt-2 mt-lg-0">
+  <div class="school-tools ms-xl-3 mt-2 mt-xl-0">
     <button class="btn btn-sm btn-outline-dark" id="open-search">Поиск</button>
     <button class="btn btn-sm btn-outline-dark" id="theme-switch">Тёмная тема</button>
   </div>`);
@@ -101,6 +101,7 @@ function updateProgress() {
   const distance = document.documentElement.scrollHeight - innerHeight;
   const fraction = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
   progress.style.transform = "scaleX(" + fraction + ")";
+  document.querySelector("#scroll-percent").textContent = Math.round(fraction * 100) + "%";
 }
 window.addEventListener("scroll", updateProgress, { passive: true });
 window.addEventListener("resize", updateProgress);
@@ -118,6 +119,7 @@ for (const [trigger, target] of [["#open-search", "#school-search"], ["#open-hel
 
 const searchPages = [
   ["Главная", "index.html", "школа преимущества отзывы учеников"],
+  ["Отзывы учеников", "index.html#reviews", "мастер отзывов оценка оставить отзыв"],
   ["Курсы и цены", "catalog.html", "каталог стоимость тариф формат обучение"],
   ["Преподаватели", "teachers.html", "учитель команда сертификаты Анна Левина Елена Миронова Марк Волков"],
   ["Контакты и запись", "order.html", "бесплатный пробный урок телефон адрес карта заявка"],
@@ -167,4 +169,140 @@ for (const [question, answer, label, url] of answers) {
     document.querySelector("#help-answer").replaceChildren(answer, link);
   });
   document.querySelector("#help-topics").append(button);
+}
+
+
+// Кнопка в подвале возвращает к началу страницы.
+document.querySelector("#back-to-top").addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+});
+
+// Мастер отзывов: оценка, текст, проверка и сохранение.
+const reviewDialog = document.querySelector("#review-wizard");
+if (reviewDialog) {
+  const reviewForm = document.querySelector("#review-form");
+  const steps = [...reviewForm.querySelectorAll("[data-review-step]")];
+  const courseSelect = document.querySelector("#review-course");
+  const reviewName = document.querySelector("#review-name");
+  const reviewText = document.querySelector("#review-text");
+  const stars = [...reviewForm.querySelectorAll('input[name="rating"]')];
+  const reviewBack = document.querySelector("#review-back");
+  const reviewNext = document.querySelector("#review-next");
+  const preview = document.querySelector("#review-preview");
+  const savedList = document.querySelector("#saved-reviews");
+  const status = document.querySelector("#review-status");
+  const storageKey = "open-talk-reviews";
+  let step = 0;
+  let reviews = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    if (Array.isArray(saved)) {
+      reviews = saved.filter(item => item && typeof item.name === "string" &&
+        typeof item.text === "string" && typeof item.course === "string" &&
+        Number.isInteger(item.rating) && item.rating >= 1 && item.rating <= 5);
+    }
+  } catch {}
+
+  function selectedRating() {
+    return Number(stars.find(star => star.checked)?.value || 0);
+  }
+
+  function paintStars() {
+    const rating = selectedRating();
+    for (const star of stars) {
+      star.nextElementSibling.classList.toggle("is-rated", Number(star.value) <= rating);
+    }
+    document.querySelector("#review-rating-label").textContent =
+      rating ? "Оценка: " + rating + " из 5" : "Выберите от 1 до 5 звёзд";
+  }
+
+  function showStep(index) {
+    step = index;
+    for (const [i, fieldset] of steps.entries()) {
+      fieldset.hidden = i !== index;
+      fieldset.disabled = i !== index;
+    }
+    document.querySelector("#review-step-label").textContent = "Шаг " + (index + 1) + " из 3";
+    document.querySelector("#review-progress").style.width = ((index + 1) / 3 * 100) + "%";
+    reviewBack.hidden = index === 0;
+    reviewNext.textContent = index === 2 ? "Сохранить отзыв" : "Далее";
+    if (reviewDialog.open) {
+      (steps[index].querySelector("select, input, textarea") || reviewNext).focus();
+    }
+  }
+
+  function currentReview() {
+    return {
+      course: courseSelect.selectedOptions[0].textContent,
+      rating: selectedRating(),
+      name: reviewName.value.trim(),
+      text: reviewText.value.trim()
+    };
+  }
+
+  function reviewContent(container, item) {
+    const rating = document.createElement("span");
+    rating.className = "review-rating";
+    rating.setAttribute("aria-label", "Оценка " + item.rating + " из 5");
+    rating.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+    const text = document.createElement("div");
+    text.textContent = item.text;
+    const author = document.createElement("cite");
+    author.textContent = item.name + " · " + item.course;
+    container.replaceChildren(rating, text, author);
+  }
+
+  function renderReviews() {
+    savedList.replaceChildren();
+    for (const item of reviews) {
+      const col = document.createElement("div");
+      col.className = "col-md-6";
+      const quote = document.createElement("blockquote");
+      reviewContent(quote, item);
+      col.append(quote);
+      savedList.append(col);
+    }
+  }
+
+  reviewForm.addEventListener("change", paintStars);
+  for (const field of [reviewName, reviewText]) {
+    field.addEventListener("input", () => field.setCustomValidity(""));
+  }
+  document.querySelector("#write-review").addEventListener("click", () => {
+    reviewForm.reset();
+    reviewName.setCustomValidity("");
+    reviewText.setCustomValidity("");
+    paintStars();
+    showStep(0);
+    reviewDialog.showModal();
+    courseSelect.focus();
+    status.hidden = true;
+  });
+  document.querySelector("#review-close").addEventListener("click", () => reviewDialog.close());
+  reviewBack.addEventListener("click", () => showStep(step - 1));
+  reviewForm.addEventListener("submit", event => {
+    event.preventDefault();
+    if (step === 0) {
+      showStep(1);
+      return;
+    }
+    if (step === 1) {
+      reviewName.setCustomValidity(reviewName.value.trim() ? "" : "Введите имя.");
+      reviewText.setCustomValidity(reviewText.value.trim().length >= 10 ? "" : "Напишите хотя бы 10 символов.");
+      if (!reviewForm.reportValidity()) return;
+      reviewContent(preview, currentReview());
+      showStep(2);
+      return;
+    }
+    reviews.unshift(currentReview());
+    let saved = true;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(reviews));
+    } catch { saved = false; }
+    renderReviews();
+    reviewDialog.close();
+    status.textContent = saved ? "Спасибо! Ваш отзыв сохранён." : "Спасибо! Отзыв добавлен на время текущего сеанса.";
+    status.hidden = false;
+  });
+  renderReviews();
 }
